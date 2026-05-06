@@ -31,6 +31,8 @@ jobs:
     steps:
       - name: Checkout Git Repository
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
 
       - name: Set Up JDK
         uses: actions/setup-java@v5
