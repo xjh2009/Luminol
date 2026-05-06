@@ -31,6 +31,19 @@ else
   echo "Warning: No paperclip jar found to rename"
 fi
 
+commit_count=$(git rev-list --count HEAD)
+
+channel_name=$(prop channel)
+
+if [ -z "$channel_name" ]; then
+  echo "Warning: 'channel' not found in gradle.properties, defaulting to 'unknown'"
+  channel_name="unknown"
+fi
+
+# 拼装动态版本号 (例如: 26.1.2.build.450-beta)
+dynamic_maven_version="${base_version}.build.${commit_count}-${channel_name}"
+echo "Generated Maven Version: $dynamic_maven_version"
+
 echo "project_id=$project_id" >> $GITHUB_ENV
 echo "project_id_b=$project_id_b" >> $GITHUB_ENV
 echo "commit_id=$commitid" >> $GITHUB_ENV
@@ -42,3 +55,4 @@ echo "jar=$jarName" >> $GITHUB_ENV
 echo "jar_dir=$jarName_dir" >> $GITHUB_ENV
 echo "flag_release=$flag_release" >> $GITHUB_ENV
 echo "make_latest=$make_latest" >> $GITHUB_ENV
+echo "maven_version=$dynamic_maven_version" >> $GITHUB_ENV
