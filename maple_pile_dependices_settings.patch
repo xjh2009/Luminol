@@ -7,7 +7,17 @@ Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
 ===================================================================
 diff --git a/build.gradle.kts b/build.gradle.kts
 --- a/build.gradle.kts	(revision 8348fa92c971ac93de05f980ac415afa67764eb7)
-+++ b/build.gradle.kts	(date 1783348970726)
++++ b/build.gradle.kts	(date 1783434772010)
+@@ -1,7 +1,7 @@
+ plugins {
+     val indraVer = "3.2.0"
+-    id("net.kyori.indra") version indraVer
+-    id("net.kyori.indra.publishing") version indraVer
++    //id("net.kyori.indra") version indraVer
++    //id("net.kyori.indra.publishing") version indraVer
+ }
+ 
+ repositories {
 @@ -9,14 +9,14 @@
  }
  
@@ -30,3 +40,18 @@ diff --git a/build.gradle.kts b/build.gradle.kts
      testRuntimeOnly("org.junit.platform:junit-platform-launcher")
  }
  
+@@ -36,7 +36,7 @@
+     }
+ }
+ 
+-indra {
++/*indra {
+     javaVersions {
+         target(25)
+     }
+@@ -54,4 +54,4 @@
+         }
+     }
+     signWithKeyFromProperties("signingKey", "signingPassword")
+-}
++}*/
